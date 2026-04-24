@@ -1,0 +1,10 @@
+
+{
+  "/measure_backend_API": {
+    "target": "http://10.9.227.226:9090/",
+    "secure": false,
+    "ws": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

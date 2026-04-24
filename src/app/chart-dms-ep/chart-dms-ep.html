@@ -1,0 +1,84 @@
+
+<div class="layout">
+
+  <aside class="sidebar">
+  <table class="measurement-table">
+    <thead>
+      <tr>
+        <th>Datum a čas</th>
+        <th>Stanice</th>
+        <th>Přestavník</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of this.charts; track $index) {
+        <tr
+          (click)="selectChart(item)"
+          [class.selected]="item === selectedChart"
+        >
+          <td>
+            {{ item.date }}
+          </td>
+          <td>{{ item.unit }}</td>
+          <td>{{ item.switch }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</aside>
+
+  <!-- pravý obsah -->
+  <main class="content">
+
+    <!-- horní informační panel -->
+    <section class="info-panel">          
+      <table class="info-table">
+        <tbody>
+          <tr>
+            <th>Jednotka:</th>
+            <td>{{ selectedChart?.unit }}</td>
+
+            <th>Přestavník:</th>
+            <td>{{ selectedChart?.switch }}</td>
+
+            <th>Směr:</th>
+            <td>{{ selectedChart?.direction }}</td>
+          </tr>
+
+          <tr>
+            <th>Pmax [W]:</th>
+            <td>{{ selectedChart?.pmax }}</td>
+
+            <th>Datum a čas:</th>
+            <td>{{ selectedChart?.date }}</td>
+
+            <th>t [s]:</th>
+            <td>{{ selectedChart?.duration }}</td>
+          </tr>
+
+          <tr>
+            <th>W [Ws]:</th>
+            <td>{{ selectedChart?.energy }}</td>
+            <td colspan="4"></td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- ovládací prvky -->
+      <div class="controls">
+        <label><input type="checkbox" [(ngModel)]="showLimits"/>Hranice</label>
+        <label><input type="checkbox" [(ngModel)]="stepChart"/>Schodový graf</label>
+      </div>
+
+    </section>
+
+    <!-- graf -->
+    <section class="chart-container">
+      <div class="chart-title">Graf přestavení</div>
+      <canvas #canvas></canvas>
+    </section>
+
+  </main>
+</div>
+

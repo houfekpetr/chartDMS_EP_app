@@ -1,0 +1,112 @@
+.layout {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  height: 100%;
+}
+
+.sidebar {
+  border-right: 1px solid #aaa;
+  padding: 8px;  
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.measurement-table {
+  display: block;
+  overflow-y: hidden;
+}
+
+.measurement-table thead {
+  background-color: rgb(211, 211, 211);  
+}
+
+.measurement-table th,
+.measurement-table td {
+  white-space: nowrap;  
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px;
+}
+
+
+.measurement-table th:nth-child(1),
+.measurement-table td:nth-child(1) {
+  width: 100px; /* Datum a čas */
+}
+
+.measurement-table th:nth-child(2),
+.measurement-table td:nth-child(2) {
+  width: 200px; /* Stanice */
+}
+
+.measurement-table th:nth-child(3),
+.measurement-table td:nth-child(3) {
+  width: 100px; /* Přestavník */
+}
+
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+
+.info-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 6px;
+}
+
+.info-table th,
+.info-table td {
+  white-space: nowrap;
+  padding: 2px 6px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.info-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+}
+
+.info-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-container {
+  flex: 1;
+  padding: 8px;
+  min-height: 0;
+}
+
+canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+
+.tableTooltip {
+  opacity: 0.9;
+  border-collapse: collapse;
+  border: 0px;
+  font-family: sans-serif;
+  font-size: 10pt;                
+  background-color: lightblue;
+}
+
+.tooltipName {
+  text-align: right;
+  padding: 5px;
+}
+
+.tooltipValue {
+  text-align: right;
+  padding: 5px;
+}
